@@ -15,18 +15,40 @@ int main()
         long long n;
         cin >> n;
         map<long long ,long long> a;
+        
         for(long long i = 0;i<n;i++)
         {
             long long inp;
             cin >> inp;
             a[inp]++;
         }
-        while(a.size()>0) for(auto& [key,value] :a)
+        long long max_el = a.rbegin()->first;
+        long long max_el_count = a.rbegin()->second;
+
+        for(long long i = 0;i<max_el_count;i++)
         {
-            cout << key << " ";
-            a[key]--;
-            if(a[key] == 0) a.erase(key);
+            cout<< max_el << " ";
         }
+
+        a.erase(a.rbegin()->first);
+
+        
+        
+        bool has_elements = true;
+        while (has_elements) 
+        {
+            has_elements = false;
+            for (auto it = a.rbegin(); it != a.rend(); ++it) 
+            {
+                if (it->second > 0) 
+                {
+                    cout << it->first << " ";
+                    it->second--;
+                    has_elements = true;
+                }
+            }
+        }
+
         cout << "\n";
     }
 
